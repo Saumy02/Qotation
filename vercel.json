@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "name": "quotation-management",
+  "builds": [
+    {
+      "src": "api/**/*.php",
+      "use": "@vercel/php@0.5.2"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "/admin/(.*)",
+      "dest": "/api/admin/$1"
+    },
+    {
+      "src": "/sales/(.*)",
+      "dest": "/api/sales/$1"
+    },
+    {
+      "src": "/models/(.*)",
+      "dest": "/api/models/$1"
+    },
+    {
+      "src": "/config/(.*)",
+      "dest": "/api/config/$1"
+    },
+    {
+      "src": "/helpers/(.*)",
+      "dest": "/api/helpers/$1"
+    },
+    {
+      "src": "/database/(.*)",
+      "dest": "/api/database/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/$1"
+    }
+  ],
+  "env": {
+    "PHP_VERSION": "8.1"
+  }
+}

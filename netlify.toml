@@ -1,0 +1,26 @@
+[build]
+  command = "echo 'No build step required for PHP'"
+  publish = "."
+
+[[redirects]]
+  from = "/assets/*"
+  to = "/assets/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/admin/*"
+  to = "/admin/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/sales/*"
+  to = "/sales/:splat"
+  status = 200
+
+# Security: Sensitive directories are protected by .htaccess on Apache
+# Do NOT add redirects for /models, /config, /helpers, /database
+
+[[redirects]]
+  from = "/*"
+  to = "/index.php"
+  status = 200
